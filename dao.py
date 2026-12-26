@@ -4,7 +4,7 @@ class PalletDAO(ABC):
     pallets = {}
 
     @abstractmethod
-    def receive(pallet, pallets):
+    def receive(pallets, pallet):
         pass
 
     @abstractmethod
@@ -20,14 +20,17 @@ class PalletDAO(ABC):
         pass
 
 class MemoryPalletDAO(PalletDAO):
-    def receive(pallet):
-        pass
-
+    def receive(pallet_id, pallet):
+        PalletDAO.pallets.setdefault(pallet.pallet_id, pallet)
+        
     def find(pallet_id):
         pass
 
-    def list_all():
-        pass
+    def list_all(self):
+        if len(PalletDAO.pallets) == 0:
+            return False
+        else:
+            return PalletDAO.pallets
 
     def delete(pallet_id):
         pass
