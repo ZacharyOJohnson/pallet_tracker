@@ -17,7 +17,7 @@ class Pallet(ABC):
         return self._weight > self.max_weight()
 
     def __str__(self):
-        return f"Pallet {self.pallet_id} weighs {self.get_weight()} lb"
+        return f"ID: {self.pallet_id} {self.get_weight()} lb"
 
     @abstractmethod
     def max_weight(self):
