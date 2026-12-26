@@ -1,4 +1,5 @@
 from pallets import NormalPallet, HazmatPallet
+from view import PalletView
 
 class PalletController():
     def __init__(self, data_access):
@@ -19,10 +20,27 @@ class PalletController():
                                     )
             if option_selected.isdigit() == False or int(option_selected) not in range(7):
                 print("Enter a valid menu option")
+
             elif option_selected == "1":
-                pass
+                pallet_id = input("ID: ")
+                pallet_type = input("Normal or Hazmat (N/H): ")
+                weight = int(input("Weight: "))
+                if pallet_type == "N":
+                    pallet = NormalPallet(pallet_id, weight)
+                    self._data_access.receive(pallet)
+                    PalletView.received_msg()
+                elif pallet_type == "H":
+                    hazard_type = input("Hazard type: ")
+                    pallet = HazmatPallet(pallet_id, weight, hazard_type)
+                    self._data_access.receive(pallet)
+                    PalletView.received_msg()
+
             elif option_selected == "2":
-                pass
+                if self._data_access.list_all() == False:
+                    PalletView.no_inventory_msg()
+                else:
+                    PalletView.all_inventory_msg(self._data_access.list_all())
+
             elif option_selected == "3":
                 pass
             elif option_selected == "4":
