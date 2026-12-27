@@ -17,7 +17,7 @@ class Pallet(ABC):
         return self._weight > self.max_weight()
 
     def __str__(self):
-        return f"ID: {self.pallet_id} {self.get_weight()} lb"
+        return f"ID:{self.pallet_id}, {self.get_weight()}lb,"
 
     @abstractmethod
     def max_weight(self):
@@ -27,7 +27,7 @@ class NormalPallet(Pallet):
     MAX_WEIGHT = 2500
 
     def __str__(self):
-        return "Normal " + super().__str__()
+        return super().__str__() + " Normal"
 
     def max_weight(self):
         return self.MAX_WEIGHT
@@ -50,7 +50,7 @@ class HazmatPallet(Pallet):
         self._hazard_type = hazard_type
     
     def __str__(self):
-        return f"{self.get_hazard_type()} Hazmat " + super().__str__()
+        return super().__str__() + f" Hazmat ({self.get_hazard_type()})"
 
     def max_weight(self):
         return self.MAX_WEIGHT
