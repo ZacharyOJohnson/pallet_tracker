@@ -14,4 +14,6 @@ class PalletView():
 
     def deleted_msg(deleted_pallet):
         print(f"{deleted_pallet.__str__()}\nThis pallet has been deleted from inventory")    
-        
+
+    def changed_msg():
+        print("Weight changed")
