@@ -9,5 +9,7 @@ class PalletView():
         for id in self.values():
             print(id.__str__())
 
+    def found_pallet_msg(pallet_id):
+        print(pallet_id.__str__())
     
         

@@ -23,8 +23,8 @@ class MemoryPalletDAO(PalletDAO):
     def receive(pallet_id, pallet):
         PalletDAO.pallets.setdefault(pallet.pallet_id, pallet)
         
-    def find(pallet_id):
-        pass
+    def find(self, pallet_id):
+        return PalletDAO.pallets.get(pallet_id, "Pallet ID does not exist")
 
     def list_all(self):
         if len(PalletDAO.pallets) == 0:

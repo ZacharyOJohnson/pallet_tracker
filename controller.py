@@ -42,7 +42,8 @@ class PalletController():
                     PalletView.all_inventory_msg(self._data_access.list_all())
 
             elif option_selected == "3":
-                pass
+                PalletView.found_pallet_msg(self._data_access.find(input("Enter pallet ID to query: ")))     
+
             elif option_selected == "4":
                 pass
             elif option_selected == "5":
