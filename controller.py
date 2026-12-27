@@ -46,8 +46,10 @@ class PalletController():
 
             elif option_selected == "4":
                 pass
+            
             elif option_selected == "5":
-                pass
+                PalletView.deleted_msg(self._data_access.delete(input("Enter pallet ID to delete from inventory: ")))
+
             elif option_selected == "6":
                 return False
             
