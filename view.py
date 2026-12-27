@@ -12,6 +12,9 @@ class PalletView():
     def found_pallet_msg(pallet_id):
         print(pallet_id.__str__())
 
+    def not_found_msg():
+        print("Pallet ID does not exist")
+
     def deleted_msg(deleted_pallet):
         print(f"{deleted_pallet.__str__()}\nThis pallet has been deleted from inventory")    
 

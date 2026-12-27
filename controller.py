@@ -42,11 +42,17 @@ class PalletController():
                     PalletView.all_inventory_msg(self._data_access.list_all())
 
             elif option_selected == "3":
-                PalletView.found_pallet_msg(self._data_access.find(input("Enter pallet ID to query: ")))     
+                if self._data_access.find(input("Enter pallet ID to query: ")) != False:
+                    PalletView.found_pallet_msg(pallet)
+                else:
+                    PalletView.not_found_msg()
 
             elif option_selected == "4":
-                self._data_access.find(input("Enter pallet ID to change its weight: ")).set_weight(int(input("Enter new weight: ")))
-                PalletView.changed_msg()
+                if self._data_access.find(input("Enter pallet ID to change its weight: ")) == False:
+                    PalletView.not_found_msg()
+                else:
+                    pallet.set_weight(int(input("Enter new weight: ")))
+                    PalletView.changed_msg()
 
             elif option_selected == "5":
                 PalletView.deleted_msg(self._data_access.delete(input("Enter pallet ID to delete from inventory: ")))
