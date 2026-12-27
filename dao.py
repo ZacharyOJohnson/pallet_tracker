@@ -34,5 +34,5 @@ class MemoryPalletDAO(PalletDAO):
             return PalletDAO.pallets
 
     def delete(self, pallet_id):
-        deleted_pallet = PalletDAO.pallets.pop(pallet_id, "Pallet ID does not exist")
+        deleted_pallet = PalletDAO.pallets.pop(pallet_id, False)
         return deleted_pallet
