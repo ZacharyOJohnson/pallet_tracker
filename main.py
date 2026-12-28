@@ -1,5 +1,8 @@
 from dao import MemoryPalletDAO
 from controller import PalletController
 
-
-open_menu = PalletController(MemoryPalletDAO()).workflow()
+def main():
+    PalletController(MemoryPalletDAO()).workflow()
+    
+if __name__ == "__main__":
+    main()
