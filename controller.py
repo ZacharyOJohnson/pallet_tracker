@@ -47,18 +47,20 @@ class PalletController():
                     PalletView.all_inventory_msg(self._data_access.list_all())
 
             elif option_selected == "3":
-                if self._data_access.find(input("Enter pallet ID to query: ")) != False:
+                pallet = self._data_access.find(input("Enter pallet ID to query: "))
+                if pallet != False:
                     PalletView.found_pallet_msg(pallet)
                 else:
                     PalletView.display_msg("Pallet ID does not exist")
 
             elif option_selected == "4":
-                if self._data_access.find(input("Enter pallet ID to change its weight: ")) == False:
+                pallet = self._data_access.find(input("Enter pallet ID to change its weight: "))
+                if pallet == False:
                     PalletView.display_msg("Pallet ID does not exist")
                 else:
                     try:
                         pallet.set_weight(int(input("Enter new weight: ")))
-                        PalletView.display_msg("Weight has been chaned")
+                        PalletView.display_msg("Weight has been changed")
                     except ValueError:
                         PalletView.display_msg("Weight cannot be negative")
 
