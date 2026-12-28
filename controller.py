@@ -34,7 +34,7 @@ class PalletController():
                         PalletView.display_msg("Weight must be a positive whole number")
                 elif pallet_type == "H":
                     try:
-                        hazard_type = input("Hazard type: ")
+                        hazard_type = input(f"{", ".join(HazmatPallet.HAZ_TYPES)}\nHazard type (choose from above list): ")
                         pallet = HazmatPallet(pallet_id, weight, hazard_type)
                         self._data_access.receive(pallet)
                         PalletView.display_msg("Pallet has been put away in inventory")
