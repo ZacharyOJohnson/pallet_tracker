@@ -1,6 +1,6 @@
 # Pallet Tracker
 
-A Python CLI inventory tool for warehouse pallets that I am building to practice object-oriented design principles. It supports receiving, locating, listing, editing, and deleting different pallet types. It also flags pallets that exceed their type's weight capacity.
+A Python CLI inventory tool for warehouse pallets that I am building to practice object-oriented design principles. It supports receiving, locating, listing, editing, and deleting different pallet types. It also flags pallets that exceed their type's weight capacity. 
 
 ## Features
 
@@ -25,9 +25,9 @@ As of writing (Dec 27 2026), the data created during a run of the program does n
 3. Choose an option from the menu.
 
 
-## Usage/Example Session (copied from my terminal; best viewed in code)
+## Usage/Example Session
 
-zacho@ZacharyJohnson:~/pallet_tracker$ python3 main.py 
+```zacho@ZacharyJohnson:~/pallet_tracker$ python3 main.py 
  -----------------------------------------------
 |     Enter number to select workflow:          |
  -----------------------------------------------
@@ -149,13 +149,28 @@ ID:9BK-3, 33lb, Normal
            |6| Quit Workflow |
             -----------------
 6
+```
 
 ## Design
 
+### Architecture diagram
+```mermaid
+flowchart LR
+    main[main.py] -- creates --> dao[MemoryPalletDAO]
+    main -- creates, passing in the DAO --> controller[PalletController]
+    controller -- calls --> dao
+    controller -- calls --> view[PalletView]
+    controller -- creates --> pallets[Pallet objects<br>pallets.py]
+    dao -- stores --> pallets
+    view -- displays --> pallets
+```
+
+### OOP Concepts Demonstrated
+   WIP
 
 ## Background
 
-I built this as practice for an object-oriented programming course in my software engineering degree. I work in warehouse operations, so I chose a domain I know very well.
+I built this as practice for an object-oriented programming course in my software engineering degree. I work in warehouse operations, so I chose a domain I know well already.
 
 The project spec was written with help from Claude AI (see [SPEC.md](SPEC.md) file), however no code is AI-generated.
 
