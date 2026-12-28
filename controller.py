@@ -19,24 +19,30 @@ class PalletController():
                                     "            -----------------\n"
                                     )
             if option_selected.isdigit() == False or int(option_selected) not in range(7):
-                print("Enter a valid menu option")
+                PalletView.display_msg("Enter a valid menu option")
 
             elif option_selected == "1":
                 pallet_id = input("ID: ")
                 pallet_type = input("Normal or Hazmat (N/H): ")
-                weight = int(input("Weight: "))
+                weight = input("Weight: ")
                 if pallet_type == "N":
                     try:
                         pallet = NormalPallet(pallet_id, weight)
                         self._data_access.receive(pallet)
                         PalletView.display_msg("Pallet has been put away in inventory")
                     except ValueError:
-                        PalletView.display_msg("Weight cannot be negative")
+                        PalletView.display_msg("Weight must be a positive whole number")
                 elif pallet_type == "H":
-                    hazard_type = input("Hazard type: ")
-                    pallet = HazmatPallet(pallet_id, weight, hazard_type)
-                    self._data_access.receive(pallet)
-                    PalletView.display_msg("Pallet has been put away in inventory")
+                    try:
+                        hazard_type = input("Hazard type: ")
+                        pallet = HazmatPallet(pallet_id, weight, hazard_type)
+                        self._data_access.receive(pallet)
+                        PalletView.display_msg("Pallet has been put away in inventory")
+                    except ValueError:
+                        if hazard_type not in HazmatPallet.HAZ_TYPES:
+                            PalletView.display_msg("Enter a valid hazard type")
+                        else:
+                            PalletView.display_msg("Weight must be a positive whole number")
                 else:
                     PalletView.display_msg("Select either normal or hazmat")
 
@@ -59,7 +65,7 @@ class PalletController():
                     PalletView.display_msg("Pallet ID does not exist")
                 else:
                     try:
-                        pallet.set_weight(int(input("Enter new weight: ")))
+                        pallet.set_weight(input("Enter new weight: "))
                         PalletView.display_msg("Weight has been changed")
                     except ValueError:
                         PalletView.display_msg("Weight cannot be negative")

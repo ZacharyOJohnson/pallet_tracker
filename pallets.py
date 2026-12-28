@@ -9,9 +9,9 @@ class Pallet(ABC):
         return self._weight
 
     def set_weight(self, weight):
-        if weight < 0:
-            raise ValueError("Weight cannot be negative")
-        self._weight = weight
+        if not weight.isdigit() or int(weight) < 0:
+            raise ValueError("Weight must be a positive whole number")
+        self._weight = int(weight)
 
     def is_overweight(self):
         return self._weight > self.max_weight()
