@@ -9,14 +9,14 @@ class PalletController():
         while True:
             option_selected = input(" --------------------------------------------\n"
                                     f"|              {PalletView.RED}{PalletView.BOLD}PALLET TRACKER{PalletView.RESET}                |\n"
-                                    "|      Enter number to select workflow:      |\n" 
+                                    f"|      {PalletView.BLUE}{PalletView.BOLD}Enter number to select workflow:{PalletView.RESET}      |\n" 
                                     " --------------------------------------------\n"
-                                    "           |1| Receive       |\n"
-                                    "           |2| List          |\n"
-                                    "           |3| Find          |\n"
-                                    "           |4| Change        |\n"
-                                    "           |5| Delete        |\n"
-                                    "           |6| Quit Workflow |\n"
+                                    f"           |1| {PalletView.BLUE}Receive{PalletView.RESET}       |\n"
+                                    f"           |2| {PalletView.BLUE}List{PalletView.RESET}          |\n"
+                                    f"           |3| {PalletView.BLUE}Find{PalletView.RESET}          |\n"
+                                    f"           |4| {PalletView.BLUE}Change{PalletView.RESET}        |\n"
+                                    f"           |5| {PalletView.BLUE}Delete{PalletView.RESET}        |\n"
+                                    f"           |6| {PalletView.RED}Quit Workflow{PalletView.RESET} |\n"
                                     "            -----------------\n"
                                     )
             if option_selected.isdigit() == False or int(option_selected) not in range(7):
