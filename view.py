@@ -1,9 +1,6 @@
 class PalletView():
-    def received_msg():
-        print("Pallet has been put away in inventory")
-
-    def no_inventory_msg():
-        print("There are no pallets in inventory")
+    def display_msg(text):
+        print(text)
 
     def all_inventory_msg(self):
         for id in self.values():
@@ -12,20 +9,14 @@ class PalletView():
             else:
                 print(id.__str__())
 
-    def found_pallet_msg(pallet_id):
-        if pallet_id.is_overweight():
-            print(pallet_id.__str__() + ", OVERWEIGHT")
+    def found_pallet_msg(pallet):
+        if pallet.is_overweight():
+            print(pallet.__str__() + ", OVERWEIGHT")
         else:
-            print(pallet_id.__str__())
-
-    def not_found_msg():
-        print("Pallet ID does not exist")
+            print(pallet.__str__())
 
     def deleted_msg(deleted_pallet):
         if deleted_pallet == False:
-            PalletView.not_found_msg()
+            PalletView.display_msg("Pallet ID does not exist")
         else:
             print(f"{deleted_pallet.__str__()}\nThis pallet has been deleted from inventory")    
-
-    def changed_msg():
-        print("Weight changed")

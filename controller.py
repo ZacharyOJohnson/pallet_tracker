@@ -26,18 +26,23 @@ class PalletController():
                 pallet_type = input("Normal or Hazmat (N/H): ")
                 weight = int(input("Weight: "))
                 if pallet_type == "N":
-                    pallet = NormalPallet(pallet_id, weight)
-                    self._data_access.receive(pallet)
-                    PalletView.received_msg()
+                    try:
+                        pallet = NormalPallet(pallet_id, weight)
+                        self._data_access.receive(pallet)
+                        PalletView.display_msg("Pallet has been put away in inventory")
+                    except ValueError:
+                        PalletView.display_msg("Weight cannot be negative")
                 elif pallet_type == "H":
                     hazard_type = input("Hazard type: ")
                     pallet = HazmatPallet(pallet_id, weight, hazard_type)
                     self._data_access.receive(pallet)
-                    PalletView.received_msg()
+                    PalletView.display_msg("Pallet has been put away in inventory")
+                else:
+                    PalletView.display_msg("Select either normal or hazmat")
 
             elif option_selected == "2":
                 if self._data_access.list_all() == False:
-                    PalletView.no_inventory_msg()
+                    PalletView.display_msg("There are no pallets in inventory")
                 else:
                     PalletView.all_inventory_msg(self._data_access.list_all())
 
@@ -45,14 +50,17 @@ class PalletController():
                 if self._data_access.find(input("Enter pallet ID to query: ")) != False:
                     PalletView.found_pallet_msg(pallet)
                 else:
-                    PalletView.not_found_msg()
+                    PalletView.display_msg("Pallet ID does not exist")
 
             elif option_selected == "4":
                 if self._data_access.find(input("Enter pallet ID to change its weight: ")) == False:
-                    PalletView.not_found_msg()
+                    PalletView.display_msg("Pallet ID does not exist")
                 else:
-                    pallet.set_weight(int(input("Enter new weight: ")))
-                    PalletView.changed_msg()
+                    try:
+                        pallet.set_weight(int(input("Enter new weight: ")))
+                        PalletView.display_msg("Weight has been chaned")
+                    except ValueError:
+                        PalletView.display_msg("Weight cannot be negative")
 
             elif option_selected == "5":
                 PalletView.deleted_msg(self._data_access.delete(input("Enter pallet ID to delete from inventory: ")))
