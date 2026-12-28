@@ -25,7 +25,7 @@ As of writing (Dec 27 2026), the data created during a run of the program does n
 3. Choose an option from the menu.
 
 
-## Usage/Example Session
+## Usage/Example Session (best viewed in code)
 
 zacho@ZacharyJohnson:~/pallet_tracker$ python3 main.py 
  -----------------------------------------------
