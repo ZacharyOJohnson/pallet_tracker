@@ -68,7 +68,7 @@ class PalletController():
                         pallet.set_weight(input("Enter new weight: "))
                         PalletView.display_msg("Weight has been changed")
                     except ValueError:
-                        PalletView.display_msg("Weight cannot be negative")
+                        PalletView.display_msg("Weight must be a positive whole number")
 
             elif option_selected == "5":
                 PalletView.deleted_msg(self._data_access.delete(input("Enter pallet ID to delete from inventory: ")))
