@@ -7,10 +7,16 @@ class PalletView():
 
     def all_inventory_msg(self):
         for id in self.values():
-            print(id.__str__())
+            if id.is_overweight():
+                print(id.__str__() + ", OVERWEIGHT")
+            else:
+                print(id.__str__())
 
     def found_pallet_msg(pallet_id):
-        print(pallet_id.__str__())
+        if pallet_id.is_overweight():
+            print(pallet_id.__str__() + ", OVERWEIGHT")
+        else:
+            print(pallet_id.__str__())
 
     def not_found_msg():
         print("Pallet ID does not exist")

@@ -15,7 +15,7 @@ class Pallet(ABC):
 
     def is_overweight(self):
         return self._weight > self.max_weight()
-
+        
     def __str__(self):
         return f"ID:{self.pallet_id}, {self.get_weight()}lb,"
 
