@@ -7,9 +7,10 @@ class PalletController():
 
     def workflow(self):
         while True:
-            option_selected = input(" -----------------------------------------------\n"
-                                    "|     Enter number to select workflow:          |\n" 
-                                    " -----------------------------------------------\n"
+            option_selected = input(" --------------------------------------------\n"
+                                    f"|              {PalletView.RED}{PalletView.BOLD}PALLET TRACKER{PalletView.RESET}                |\n"
+                                    "|      Enter number to select workflow:      |\n" 
+                                    " --------------------------------------------\n"
                                     "           |1| Receive       |\n"
                                     "           |2| List          |\n"
                                     "           |3| Find          |\n"

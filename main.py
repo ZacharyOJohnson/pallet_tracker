@@ -5,4 +5,4 @@ def main():
     PalletController(MemoryPalletDAO()).workflow()
     
 if __name__ == "__main__":
-    main()
+    main()  
