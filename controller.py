@@ -1,5 +1,6 @@
 from pallets import NormalPallet, HazmatPallet
 from view import PalletView
+from dao import DuplicatePalletID
 
 class PalletController():
     def __init__(self, data_access):
@@ -33,6 +34,9 @@ class PalletController():
                         PalletView.display_msg("Pallet has been put away in inventory")
                     except ValueError:
                         PalletView.display_msg("Weight must be a positive whole number")
+                    except DuplicatePalletID:
+                        PalletView.display_msg("Pallet ID already exists in inventory\n Enter a valid ID")
+
                 elif pallet_type == "H":
                     try:
                         hazard_type = input(f"{", ".join(HazmatPallet.HAZ_TYPES)}\nHazard type (choose from above list): ")
@@ -44,6 +48,8 @@ class PalletController():
                             PalletView.display_msg("Enter a valid hazard type")
                         else:
                             PalletView.display_msg("Weight must be a positive whole number")
+                    except DuplicatePalletID:
+                        PalletView.display_msg("Pallet ID already exists in inventory\nEnter a valid ID")
                 else:
                     PalletView.display_msg("Select either normal or hazmat")
 

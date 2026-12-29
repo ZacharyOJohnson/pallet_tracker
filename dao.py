@@ -22,7 +22,10 @@ class MemoryPalletDAO(PalletDAO):
         self._pallet_dict = {}
 
     def receive(self, pallet):
-        self._pallet_dict.setdefault(pallet.pallet_id, pallet)
+        if pallet.pallet_id in self._pallet_dict:
+            raise DuplicatePalletID
+        else:
+            self._pallet_dict.setdefault(pallet.pallet_id, pallet)
         
     def find(self, pallet_id):
         pallet = self._pallet_dict.get(pallet_id, False)
@@ -40,3 +43,6 @@ class MemoryPalletDAO(PalletDAO):
     def delete(self, pallet_id):
         deleted_pallet = self._pallet_dict.pop(pallet_id, False)
         return deleted_pallet
+
+class DuplicatePalletID(Exception):
+    pass
