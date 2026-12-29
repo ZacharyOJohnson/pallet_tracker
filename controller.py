@@ -49,7 +49,7 @@ class PalletController():
                         else:
                             PalletView.display_msg("Weight must be a positive whole number")
                     except DuplicatePalletID:
-                        PalletView.display_msg("Pallet ID already exists in inventory\nEnter a valid ID")
+                        PalletView.display_msg("Pallet ID already exists in inventory\n Enter a valid ID")
                 else:
                     PalletView.display_msg("Select either normal or hazmat")
 
