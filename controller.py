@@ -20,7 +20,7 @@ class PalletController():
                                     f"           |6| {PalletView.RED}Quit Workflow{PalletView.RESET} |\n"
                                     "            -----------------\n"
                                     )
-            if option_selected.isdigit() == False or int(option_selected) not in range(7):
+            if option_selected.isdigit() == False or int(option_selected) not in range(1, 7):
                 PalletView.display_msg("Enter a valid menu option")
 
             elif option_selected == "1":
