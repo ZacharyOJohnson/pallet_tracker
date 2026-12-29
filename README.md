@@ -27,9 +27,8 @@ As of writing (Dec 27 2026), the data created during a run of the program does n
 
 ## Usage/Example Session
 
-`zacho@ZacharyJohnson:~/pallet_tracker$ python3 main.py`
-
 ```
+zacho@ZacharyJohnson:~/pallet_tracker$ python3 main.py
  -----------------------------------------------
 |     Enter number to select workflow:          |
  -----------------------------------------------
