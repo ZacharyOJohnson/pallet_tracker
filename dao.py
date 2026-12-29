@@ -1,38 +1,42 @@
 from abc import ABC, abstractmethod
 
 class PalletDAO(ABC):
-    pallets = {}
-
     @abstractmethod
-    def receive(pallets, pallet):
+    def receive(self, pallets, pallet):
         pass
 
     @abstractmethod
-    def find(pallet_id):
+    def find(self, pallet_id):
         pass
 
     @abstractmethod
-    def list_all():
+    def list_all(self):
         pass
 
     @abstractmethod
-    def delete(pallet_id):
+    def delete(self, pallet_id):
         pass
 
 class MemoryPalletDAO(PalletDAO):
-    def receive(pallet_id, pallet):
-        PalletDAO.pallets.setdefault(pallet.pallet_id, pallet)
+    def __init__(self):
+        self.pallet_dict = {}
+
+    def receive(self, pallet):
+        self.pallet_dict.setdefault(pallet.pallet_id, pallet)
         
     def find(self, pallet_id):
-        pallet = PalletDAO.pallets.get(pallet_id, False)
+        pallet = self.pallet_dict.get(pallet_id, False)
         return pallet
 
     def list_all(self):
-        if len(PalletDAO.pallets) == 0:
+        if len(self.pallet_dict) == 0:
             return False
         else:
-            return PalletDAO.pallets
+            pallet_list = []
+            for pallet in self.pallet_dict.values():
+                pallet_list.append(pallet)
+            return pallet_list
 
     def delete(self, pallet_id):
-        deleted_pallet = PalletDAO.pallets.pop(pallet_id, False)
+        deleted_pallet = self.pallet_dict.pop(pallet_id, False)
         return deleted_pallet

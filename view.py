@@ -11,7 +11,7 @@ class PalletView():
         print(f"{PalletView.BLUE} {PalletView.BOLD}{PalletView.ITALIC}{text}{PalletView.RESET}")
 
     def all_inventory_msg(self):
-        for id in self.values():
+        for id in self:
             if id.is_overweight():
                 print(id.__str__() + f", {PalletView.GOLD}{PalletView.BOLD}OVERWEIGHT{PalletView.RESET}")
             else:
